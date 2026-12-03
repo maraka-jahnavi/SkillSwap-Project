@@ -1,0 +1,130 @@
+
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  background: linear-gradient(135deg, #f5f2ff, #ebe7ff);
+  font-family: 'Inter', sans-serif;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 470px;
+  background: white;
+  padding: 38px;
+  border-radius: 20px;
+  box-shadow: 0 15px 50px #44308018;
+}
+
+.register-back {
+  background: none;
+  border: none;
+  color: #7255df;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 24px;
+}
+
+.register-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 800;
+  color: #202944;
+  margin-bottom: 25px;
+}
+
+.register-logo span {
+  background: #7255df;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 9px;
+}
+
+.register-card h1 {
+  font-size: 27px;
+  color: #202944;
+  margin-bottom: 9px;
+}
+
+.register-subtitle {
+  color: #81899a;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.register-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.register-card label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #343b50;
+  margin-top: 7px;
+}
+
+.register-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e1deed;
+  border-radius: 9px;
+  outline: none;
+  font-size: 14px;
+}
+
+.register-card input:focus {
+  border-color: #7255df;
+  box-shadow: 0 0 0 3px #7255df18;
+}
+
+.register-submit {
+  padding: 15px;
+  background: #7255df;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.register-submit:hover {
+  background: #6042cf;
+}
+
+.register-message {
+  color: #7255df;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.register-login {
+  text-align: center;
+  margin-top: 23px;
+  color: #777f90;
+  font-size: 14px;
+}
+
+.register-login button {
+  border: none;
+  background: none;
+  color: #7255df;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.register-footer {
+  border-top: 1px solid #eeeeF4;
+  margin-top: 25px;
+  padding-top: 18px;
+  text-align: center;
+  color: #9299a8;
+  font-size: 12px;
+}

@@ -1,0 +1,144 @@
+
+.profile-page {
+  min-height: 100vh;
+  background: #f5f1ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 850px;
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(90, 60, 150, 0.12);
+}
+
+.profile-back {
+  display: block;
+  background: none;
+  border: none;
+  color: #7252df;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #7252df;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.profile-card h1 {
+  color: #202746;
+  margin-bottom: 8px;
+}
+
+.profile-email {
+  color: #777;
+  margin-bottom: 35px;
+}
+
+.profile-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  text-align: left;
+}
+
+.profile-section {
+  background: #f5f1ff;
+  padding: 20px;
+  border-radius: 14px;
+  min-height: 180px;
+}
+
+.profile-section h2 {
+  color: #7252df;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.profile-section p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.skill-input-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.skill-input-group input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px;
+  border: 1px solid #d8cdfa;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.skill-input-group input:focus {
+  border-color: #7252df;
+}
+
+.skill-input-group button {
+  background: #7252df;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.added-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.skill-tag {
+  background: white;
+  color: #7252df;
+  border: 1px solid #d8cdfa;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.skill-tag button {
+  border: none;
+  background: none;
+  color: #7252df;
+  font-size: 16px;
+  margin-left: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .profile-details {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    padding: 25px;
+  }
+}
