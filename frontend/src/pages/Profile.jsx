@@ -16,8 +16,13 @@ function Profile({ user, onBack }) {
     const fetchSkills = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/profile-skills/${user.user_id}`
-        );
+  `http://localhost:5000/api/profile-skills/${user.user_id}`,
+  {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+  }
+);
 
         if (!response.ok) {
           throw new Error("Unable to fetch profile skills.");
@@ -62,20 +67,20 @@ function Profile({ user, onBack }) {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/profile-skills",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            user_id: user.user_id,
-            skill_name: value,
-            skill_type: type
-          })
-        }
-      );
-
+  "http://localhost:5000/api/profile-skills",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    },
+    body: JSON.stringify({
+      user_id: user.user_id,
+      skill_name: value,
+      skill_type: type
+    })
+  }
+);
       const data = await response.json();
 
       if (!response.ok) {
@@ -105,17 +110,18 @@ function Profile({ user, onBack }) {
   const deleteSkill = async (skillId, type) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/profile-skills/${skillId}`,
-        {
-          method: "DELETE",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            user_id: user.user_id
-          })
-        }
-      );
+  `http://localhost:5000/api/profile-skills/${skillId}`,
+  {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    },
+    body: JSON.stringify({
+      user_id: user.user_id
+    })
+  }
+);
 
       const data = await response.json();
 

@@ -90,8 +90,13 @@ function App() {
     const fetchProfileSkills = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/profile-skills/${currentUser.user_id}`
-        );
+  `http://localhost:5000/api/profile-skills/${currentUser.user_id}`,
+  {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+  }
+);
 
         if (!response.ok) {
           throw new Error("Unable to fetch profile skills.");
@@ -124,7 +129,11 @@ function App() {
 
     const fetchCommunitySkills = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/skills");
+        const response = await fetch("http://localhost:5000/api/skills", {
+  headers: {
+    Authorization: `Bearer ${localStorage.getItem("token")}`
+  }
+});
 
         if (!response.ok) {
           throw new Error("Unable to fetch community skills.");
@@ -163,8 +172,13 @@ function App() {
     const fetchMyRequests = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/student/${currentUser.user_id}/requests`
-        );
+  `http://localhost:5000/api/student/${currentUser.user_id}/requests`,
+  {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+  }
+);
 
         if (!response.ok) {
           throw new Error("Unable to fetch requests.");
@@ -198,9 +212,14 @@ function App() {
 
     const fetchNotifications = async () => {
       try {
-        const response = await fetch(
-          `http://localhost:5000/api/notifications/${currentUser.user_id}`
-        );
+       const response = await fetch(
+  `http://localhost:5000/api/notifications/${currentUser.user_id}`,
+  {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+  }
+);
 
         if (!response.ok) {
           throw new Error("Unable to fetch notifications.");
@@ -227,17 +246,18 @@ function App() {
   const markNotificationAsRead = async (notificationId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/notifications/${notificationId}/read`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            user_id: currentUser.user_id,
-          }),
-        }
-      );
+  `http://localhost:5000/api/notifications/${notificationId}/read`,
+  {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    },
+    body: JSON.stringify({
+      user_id: currentUser.user_id,
+    }),
+  }
+);
 
       const data = await response.json();
 
@@ -372,20 +392,20 @@ function App() {
       // Handle community skills
       if (skill.isDatabaseSkill) {
         const response = await fetch(
-          "http://localhost:5000/api/profile-skill-requests",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              requester_id: currentUser.user_id,
-              profile_skill_id: skill.id,
-              request_message: `I want to learn ${skill.name}.`,
-            }),
-          }
-        );
-
+  "http://localhost:5000/api/profile-skill-requests",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    },
+    body: JSON.stringify({
+      requester_id: currentUser.user_id,
+      profile_skill_id: skill.id,
+      request_message: `I want to learn ${skill.name}.`,
+    }),
+  }
+);
         const data = await response.json();
 
         if (!response.ok) {
@@ -418,16 +438,17 @@ function App() {
       }
 
       const response = await fetch("http://localhost:5000/api/requests", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          requester_id: currentUser.user_id,
-          skill_id: 1,
-          request_message: "I want to learn Web Development.",
-        }),
-      });
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${localStorage.getItem("token")}`
+  },
+  body: JSON.stringify({
+    requester_id: currentUser.user_id,
+    skill_id: 1,
+    request_message: "I want to learn Web Development.",
+  }),
+});
 
       const data = await response.json();
 
@@ -438,8 +459,13 @@ function App() {
       alert("Skill exchange request sent successfully!");
 
       const requestsResponse = await fetch(
-        `http://localhost:5000/api/student/${currentUser.user_id}/requests`
-      );
+  `http://localhost:5000/api/student/${currentUser.user_id}/requests`,
+  {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+  }
+);
 
       if (requestsResponse.ok) {
         const requestsData = await requestsResponse.json();
@@ -606,6 +632,7 @@ function App() {
                 className="login-btn"
                 onClick={() => {
                   localStorage.removeItem("skillswap_current_user");
+                  localStorage.removeItem("token");
                   setCurrentUser(null);
                   setProfileSkills([]);
                   setMyRequests([]);

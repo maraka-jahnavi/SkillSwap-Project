@@ -17,8 +17,13 @@ function MyRequests({ requests, onBack, user }) {
 
       try {
         const response = await fetch(
-          `http://localhost:5000/api/student/${user.user_id}/requests`
-        );
+  `http://localhost:5000/api/student/${user.user_id}/requests`,
+  {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+  }
+);
 
         if (!response.ok) {
           throw new Error("Unable to fetch requests");

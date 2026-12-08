@@ -8,9 +8,14 @@ function TeacherDashboard({ user, onBack }) {
 
   const fetchRequests = async () => {
     try {
-      const response = await fetch(
-        `http://localhost:5000/api/teacher/${user.user_id}/requests`
-      );
+     const response = await fetch(
+  `http://localhost:5000/api/teacher/${user.user_id}/requests`,
+  {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+  }
+);
 
       if (!response.ok) {
         throw new Error("Unable to fetch requests");
@@ -33,18 +38,19 @@ function TeacherDashboard({ user, onBack }) {
   const updateStatus = async (requestId, status) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/requests/${requestId}/status`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            status,
-            teacher_id: user.user_id,
-          }),
-        }
-      );
+  `http://localhost:5000/api/requests/${requestId}/status`,
+  {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    },
+    body: JSON.stringify({
+      status,
+      teacher_id: user.user_id,
+    }),
+  }
+);
 
       const data = await response.json();
 

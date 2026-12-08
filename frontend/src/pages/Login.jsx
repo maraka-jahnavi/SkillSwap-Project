@@ -7,37 +7,41 @@ function Login({ onBack, onRegister, onLoginSuccess }) {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
 
- async function handleLogin(e) {
-  e.preventDefault();
+  async function handleLogin(e) {
+    e.preventDefault();
 
-  if (!email || !password) {
-    setMessage("Please enter your email and password.");
-    return;
-  }
-
-  try {
-    const response = await fetch("http://localhost:5000/api/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ email, password })
-    });
-
-    const data = await response.json();
-
-    if (response.ok) {
-      setMessage("Login successful! Welcome " + data.user.name);
-      setTimeout(() => {
-        onLoginSuccess(data.user);
-      }, 1000);
-    }else {
-      setMessage(data.message);
+    if (!email || !password) {
+      setMessage("Please enter your email and password.");
+      return;
     }
-  } catch (error) {
-    setMessage("Unable to connect to server. Please try again.");
+
+    try {
+      const response = await fetch("http://localhost:5000/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        // SAVE JWT TOKEN
+        localStorage.setItem("token", data.token);
+
+        setMessage("Login successful! Welcome " + data.user.name);
+
+        setTimeout(() => {
+          onLoginSuccess(data.user);
+        }, 1000);
+      } else {
+        setMessage(data.message);
+      }
+    } catch (error) {
+      setMessage("Unable to connect to server. Please try again.");
+    }
   }
-}
 
   return (
     <div className="login-page">

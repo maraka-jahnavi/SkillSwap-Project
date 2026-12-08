@@ -503,3 +503,59 @@ a {
     text-align: center;
   }
 }
+
+
+/* IMPROVED LOGGED-IN NAVBAR */
+.navbar {
+  height: auto;
+  min-height: 76px;
+  padding: 12px 4%;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.logo {
+  flex-shrink: 0;
+}
+
+.navbar nav {
+  flex: 1 1 360px;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.nav-actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-actions > span {
+  margin-right: auto;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.nav-actions button {
+  padding: 10px 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .nav-actions {
+    justify-content: center;
+  }
+
+  .nav-actions > span {
+    width: 100%;
+    text-align: center;
+    margin-right: 0;
+  }
+}

@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const bcrypt = require("bcryptjs");
 require("dotenv").config();
+const jwt = require("jsonwebtoken");
 
 const db = require("./db");
 
@@ -11,6 +12,30 @@ const PORT = 5000;
 
 app.use(cors());
 app.use(express.json());
+
+// JWT AUTHENTICATION MIDDLEWARE
+const verifyToken = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({
+      message: "Access denied. Please login."
+    });
+  }
+
+  const token = authHeader.split(" ")[1];
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = decoded;
+    next();
+  } catch (error) {
+    return res.status(401).json({
+      message: "Invalid or expired token."
+    });
+  }
+};
+
 
 // HOME ROUTE
 app.get("/", (req, res) => {
@@ -81,7 +106,8 @@ app.post("/api/register", async (req, res) => {
   }
 });
 
-// LOGIN API
+
+ // LOGIN API
 app.post("/api/login", (req, res) => {
   console.log("LOGIN API HIT");
 
@@ -109,33 +135,53 @@ app.post("/api/login", (req, res) => {
       });
     }
 
-    const user = results[0];
+    try {
+      const user = results[0];
 
-    const passwordMatch = await bcrypt.compare(
-      password,
-      user.password
-    );
+      const passwordMatch = await bcrypt.compare(
+        password,
+        user.password
+      );
 
-    if (!passwordMatch) {
-      return res.status(401).json({
-        message: "Invalid email or password."
+      if (!passwordMatch) {
+        return res.status(401).json({
+          message: "Invalid email or password."
+        });
+      }
+
+      const token = jwt.sign(
+        {
+          user_id: user.user_id,
+          email: user.email
+        },
+        process.env.JWT_SECRET,
+        { expiresIn: "2h" }
+      );
+
+      res.status(200).json({
+        message: "Login successful!",
+        token,
+        user: {
+          user_id: user.user_id,
+          name: user.name,
+          email: user.email
+        }
+      });
+
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({
+        message: "Login failed."
       });
     }
-
-    res.status(200).json({
-      message: "Login successful!",
-      user: {
-        user_id: user.user_id,
-        name: user.name,
-        email: user.email
-      }
-    });
   });
 });
 
+
 // CREATE SKILL REQUEST API
-app.post("/api/requests", (req, res) => {
-  const { requester_id, skill_id, request_message } = req.body;
+app.post("/api/requests", verifyToken, (req, res) => {
+  const { skill_id, request_message } = req.body;
+  const requester_id = req.user.user_id;
 
   if (!requester_id || !skill_id) {
     return res.status(400).json({
@@ -169,8 +215,8 @@ app.post("/api/requests", (req, res) => {
 });
 
 // GET REQUESTS RECEIVED BY TEACHER
-app.get("/api/teacher/:userId/requests", (req, res) => {
-  const teacherId = req.params.userId;
+app.get("/api/teacher/:userId/requests", verifyToken, (req, res) => {
+  const teacherId = req.user.user_id;
 
   const sql = `
     SELECT
@@ -220,8 +266,8 @@ app.get("/api/teacher/:userId/requests", (req, res) => {
 // GET REQUESTS MADE BY STUDENT
 console.log("STUDENT ROUTE REGISTERED");
 
-app.get("/api/student/:userId/requests", (req, res) => {
-  const studentId = req.params.userId;
+app.get("/api/student/:userId/requests", verifyToken, (req, res) => {
+  const studentId = req.user.user_id;
 
   const sql = `
     SELECT
@@ -269,9 +315,10 @@ app.get("/api/student/:userId/requests", (req, res) => {
 });
 
 // ACCEPT OR REJECT REQUEST + CREATE NOTIFICATION
-app.put("/api/requests/:requestId/status", (req, res) => {
+app.put("/api/requests/:requestId/status", verifyToken, (req, res) => {
   const requestId = req.params.requestId;
-  const { status, teacher_id } = req.body;
+  const { status } = req.body;
+  const teacher_id = req.user.user_id;
 
   if (!["Accepted", "Rejected"].includes(status)) {
     return res.status(400).json({
@@ -377,8 +424,8 @@ app.put("/api/requests/:requestId/status", (req, res) => {
 // =====================================
 
 // GET NOTIFICATIONS FOR A STUDENT
-app.get("/api/notifications/:userId", (req, res) => {
-  const userId = req.params.userId;
+app.get("/api/notifications/:userId", verifyToken, (req, res) => {
+  const userId = req.user.user_id;
 
   const sql = `
     SELECT
@@ -405,9 +452,9 @@ app.get("/api/notifications/:userId", (req, res) => {
 });
 
 // MARK NOTIFICATION AS READ
-app.put("/api/notifications/:notificationId/read", (req, res) => {
+app.put("/api/notifications/:notificationId/read", verifyToken, (req, res) => {
   const notificationId = req.params.notificationId;
-  const { user_id } = req.body;
+  const user_id = req.user.user_id;
 
   if (!user_id) {
     return res.status(400).json({
@@ -447,8 +494,8 @@ app.put("/api/notifications/:notificationId/read", (req, res) => {
 // =====================================
 
 // GET PROFILE SKILLS
-app.get("/api/profile-skills/:userId", (req, res) => {
-  const userId = req.params.userId;
+app.get("/api/profile-skills/:userId", verifyToken, (req, res) => {
+  const userId = req.user.user_id;
 
   const sql = `
     SELECT id, skill_name, skill_type
@@ -470,8 +517,9 @@ app.get("/api/profile-skills/:userId", (req, res) => {
 });
 
 // ADD PROFILE SKILL
-app.post("/api/profile-skills", (req, res) => {
-  const { user_id, skill_name, skill_type } = req.body;
+app.post("/api/profile-skills", verifyToken, (req, res) => {
+  const { skill_name, skill_type } = req.body;
+const user_id = req.user.user_id;
 
   if (!user_id || !skill_name || !skill_type) {
     return res.status(400).json({
@@ -546,9 +594,9 @@ app.post("/api/profile-skills", (req, res) => {
 });
 
 // DELETE PROFILE SKILL
-app.delete("/api/profile-skills/:id", (req, res) => {
+app.delete("/api/profile-skills/:id", verifyToken, (req, res) => {
   const skillId = req.params.id;
-  const { user_id } = req.body;
+const user_id = req.user.user_id;
 
   if (!user_id) {
     return res.status(400).json({
@@ -614,8 +662,9 @@ app.get("/api/skills", (req, res) => {
 // PROFILE SKILL REQUEST API
 // =====================================
 
-app.post("/api/profile-skill-requests", (req, res) => {
-  const { requester_id, profile_skill_id, request_message } = req.body;
+app.post("/api/profile-skill-requests", verifyToken, (req, res) => {
+ const { profile_skill_id, request_message } = req.body;
+const requester_id = req.user.user_id;
 
   if (!requester_id || !profile_skill_id) {
     return res.status(400).json({
